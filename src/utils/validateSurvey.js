@@ -1,18 +1,34 @@
-// หน้าที่เดียว (SRP): รับข้อมูลฟอร์ม -> คืน object ของ error
-// ไม่รู้จัก React ไม่รู้จัก state ทดสอบแยกได้ง่าย (Loose Coupling)
-//
-// ตัวอย่างผลลัพธ์:
-//   validateSurvey({ name: "", email: "abc", movie: "", comment: "" })
-//   -> { name: "โปรดใส่ชื่อของคุณ", email: "รูปแบบอีเมลไม่ถูกต้อง", movie: "กรุณาเลือกหนังที่คุณชอบ" }
-//   ถ้าไม่มี error เลย -> {}
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-export function validateSurvey(formData) {
+export const ERROR_MESSAGES = {
+  nameRequired: "โปรดใส่ชื่อของคุณ",
+  emailRequired: "โปรดใส่อีเมลของคุณ",
+  emailInvalid: "รูปแบบอีเมลไม่ถูกต้อง",
+  movieRequired: "กรุณาเลือกหนังที่คุณชอบ",
+};
+
+// รับข้อมูลฟอร์ม -> คืน object ของ error (ถ้าไม่มี error คืน {})
+export function validateSurvey({ name, email, movie }) {
   const errors = {};
+  const trimmedEmail = email.trim();
 
-  // TODO 1: ถ้าไม่ได้ใส่ชื่อ (อย่าลืม .trim()) -> "โปรดใส่ชื่อของคุณ"
-  // TODO 2: ถ้าไม่ได้ใส่อีเมล -> "โปรดใส่อีเมลของคุณ"
-  //         ถ้าอีเมลผิดรูปแบบ (ลองใช้ regex) -> "รูปแบบอีเมลไม่ถูกต้อง"
-  // TODO 3: ถ้าไม่ได้เลือกหนัง -> "กรุณาเลือกหนังที่คุณชอบ"
+  if (!name.trim()) {
+    errors.name = ERROR_MESSAGES.nameRequired;
+  }
+
+  if (!trimmedEmail) {
+    errors.email = ERROR_MESSAGES.emailRequired;
+  } else if (!EMAIL_PATTERN.test(trimmedEmail)) {
+    errors.email = ERROR_MESSAGES.emailInvalid;
+  }
+
+  if (!movie) {
+    errors.movie = ERROR_MESSAGES.movieRequired;
+  }
 
   return errors;
+}
+
+export function hasErrors(errors) {
+  return Object.keys(errors).length > 0;
 }
