@@ -1,9 +1,26 @@
-// รายการหนังทั้งหมด: วน .map() จาก array movies แล้ว render <MovieOption /> ทีละเรื่อง
-// props ที่น่าจะต้องมี: movies, selectedMovie, onSelect, error
-// TODO: อย่าลืมใส่ key ให้แต่ละรายการ + แสดง error ใต้รายการ
+import ErrorMessage from "./ErrorMessage";
+import MovieOption from "./MovieOption";
 
-function MovieList() {
-  return null;
+// รายการหนังทั้งหมด render จาก array movies ที่ส่งเข้ามาทาง props
+function MovieList({ movies, selectedMovie, onSelect, error }) {
+  return (
+    <fieldset>
+      <legend className="mb-2 font-medium text-slate-700">
+        เลือกหนังที่คุณชอบ <span className="text-red-500">*</span>
+      </legend>
+      <div className="grid gap-2">
+        {movies.map((movie) => (
+          <MovieOption
+            key={movie.title}
+            movie={movie}
+            isSelected={selectedMovie === movie.title}
+            onSelect={onSelect}
+          />
+        ))}
+      </div>
+      <ErrorMessage id="movie-error" message={error} />
+    </fieldset>
+  );
 }
 
 export default MovieList;
