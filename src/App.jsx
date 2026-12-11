@@ -1,14 +1,26 @@
-// App ตัดสินใจอย่างเดียวว่าจะแสดงฟอร์มหรือหน้าสรุป
-// TODO 1: state submittedData (เริ่มต้นเป็น null)
-// TODO 2: ถ้ายังเป็น null -> แสดง <SurveyForm onSubmit={...} />
-//         ถ้ามีข้อมูลแล้ว -> แสดง <SurveySummary data={...} onRestart={...} />
+import { useState } from "react";
+import SurveyForm from "./components/SurveyForm";
+import SurveySummary from "./components/SurveySummary";
 
+// App ตัดสินใจอย่างเดียวว่าจะแสดงฟอร์มหรือหน้าสรุป
 function App() {
+  const [submittedData, setSubmittedData] = useState(null);
+
   return (
-    <main className="min-h-screen bg-slate-100 flex items-center justify-center">
-      <h1 className="text-3xl font-bold text-slate-800">React Quick Form</h1>
+    <main className="flex min-h-screen items-center justify-center bg-slate-100 p-4">
+      <section className="w-full max-w-lg rounded-2xl bg-white p-6 shadow-lg sm:p-8">
+        <header className="mb-6">
+          <h1 className="text-2xl font-bold text-slate-800">🎬 แบบสำรวจหนังที่ชอบ</h1>
+          <p className="text-slate-500">บอกเราหน่อยว่าคุณชอบหนังเรื่องไหน</p>
+        </header>
+        {submittedData ? (
+          <SurveySummary data={submittedData} onRestart={() => setSubmittedData(null)} />
+        ) : (
+          <SurveyForm onSubmit={setSubmittedData} />
+        )}
+      </section>
     </main>
-  )
+  );
 }
 
-export default App
+export default App;
